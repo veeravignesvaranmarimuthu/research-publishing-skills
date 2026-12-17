@@ -134,3 +134,14 @@ def test_unsafe_paths_in_lock_are_ignored(repo: Path, tmp_path: Path) -> None:
     (repo / ss.LOCK_NAME).write_text(json.dumps(lock), encoding="utf-8")
     ss.sync(repo)
     assert victim.exists()
+
+
+def test_extensionless_text_ignores_line_endings(tmp_path: Path) -> None:
+    lf, crlf = tmp_path / "a" / "LICENSE", tmp_path / "b" / "LICENSE"
+    lf.parent.mkdir(); crlf.parent.mkdir()
+    lf.write_bytes(b"MIT\nLicense\n")
+    crlf.write_bytes(b"MIT\r\nLicense\r\n")
+    assert ss.digest(lf) == ss.digest(crlf)
+    blob = tmp_path / "a" / "BLOB"
+    blob.write_bytes(b"\0\r\n")
+    assert ss.content(blob) == b"\0\r\n"

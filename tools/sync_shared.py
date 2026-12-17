@@ -35,10 +35,16 @@ class SyncError(Exception):
     """A problem that stops sync before anything is written."""
 
 
+def is_text(path: Path, data: bytes) -> bool:
+    """Known text suffix, or no suffix (LICENSE, NOTICE) and no NUL byte."""
+    suffix = path.suffix.lower()
+    return suffix in TEXT_SUFFIXES or (not suffix and b"\0" not in data)
+
+
 def content(path: Path) -> bytes:
     """File bytes; text files with CRLF normalised to LF."""
     data = path.read_bytes()
-    return data.replace(b"\r\n", b"\n") if path.suffix.lower() in TEXT_SUFFIXES else data
+    return data.replace(b"\r\n", b"\n") if is_text(path, data) else data
 
 
 def digest(path: Path) -> str:
