@@ -16,14 +16,14 @@ Each skill works on its own. Together, Pathfinder hands the manuscript to the Or
 Copy one or both skill folders into your skills folder, keeping each folder whole (`SKILL.md`, `references/`, `scripts/`, `tests/`, and `assets/` for Pathfinder):
 
 ```bash
-git clone https://github.com/<owner>/<repo>.git
-cp -r <repo>/publication-pathfinder <repo>/peer-review-orchestrator ~/.claude/skills/
+git clone https://github.com/veeravignesvaranmarimuthu/research-publishing-skills.git
+cp -r research-publishing-skills/publication-pathfinder research-publishing-skills/peer-review-orchestrator ~/.claude/skills/
 ```
 
 On Windows (PowerShell):
 
 ```powershell
-Copy-Item -Recurse <repo>\publication-pathfinder, <repo>\peer-review-orchestrator $HOME\.claude\skills\
+Copy-Item -Recurse research-publishing-skills\publication-pathfinder, research-publishing-skills\peer-review-orchestrator $HOME\.claude\skills\
 ```
 
 **Needs:** Claude Code (subagents that accept a model and effort setting, file access and a shell), Python 3.9+ (scripts use the standard library only). Optional extras for each skill are listed in its `SKILL.md` (`compatibility`) and README.
