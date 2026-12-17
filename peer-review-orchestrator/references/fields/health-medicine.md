@@ -1,0 +1,10 @@
+# Field pack: health and medicine (clinical, public health, nursing, allied health, medical education)
+
+- **Registration.** Clinical trials must be registered in a public registry before the first participant is enrolled to be considered by journals that follow the ICMJE Recommendations (icmje.org). Systematic reviews are commonly registered in PROSPERO. Record the registration number in the abstract where required.
+- **Ethics and consent.** State the approving committee, approval number and date, and the type of consent. Case reports need the patient's consent for publication. Missing ethics statements are a leading desk-reject trigger.
+- **Reporting guidelines.** Find the right one on the EQUATOR Network (equator-network.org) and submit its checklist with page numbers: e.g. CONSORT 2025 (trials), SPIRIT 2025 (protocols), STROBE (observational), PRISMA 2020 (systematic reviews), STARD 2015 / STARD-AI (diagnostic accuracy), CARE (case reports), COREQ or SRQR (qualitative), TRIPOD+AI (prediction models), CHEERS 2022 (economic evaluations). Pick candidates with `scripts/select_guidelines.py` (dated catalogue), then open the official checklist in this run.
+- **Authorship.** ICMJE criteria; contributions by CRediT if the journal uses it; conflicts of interest on the journal's or ICMJE's form.
+- **Data sharing.** Many journals require a data-sharing statement for trials. Protect identifiable patient data.
+- **Finders and indexes.** JANE for matching; MEDLINE status via the NLM Catalog; Scopus and Web of Science for quartiles.
+- **Common desk rejections.** No ethics approval or registration; no reporting checklist; a single-site descriptive study framed as generalisable; outcomes changed from the registered protocol without explanation.
+- **Certainty of evidence (reviews).** Health reviews are expected to grade certainty with GRADE (high, moderate, low, very low) and to state the reason for each downgrade (risk of bias, inconsistency, indirectness, imprecision, publication bias). Use another stated scale only where GRADE does not fit, and say why.

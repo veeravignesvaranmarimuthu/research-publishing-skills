@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# sync_shared / state.py temporaries
+*.tmp
+state.json.lock*
+
+# Run outputs: never commit manuscripts or reviews
+review/
+pub/
+*.docx
+*.pdf
+
+# Local working files (not part of the repository)
+_session/
+dist/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

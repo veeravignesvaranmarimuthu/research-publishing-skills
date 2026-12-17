@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "handoff_in: publication-pathfinder -> peer-review-orchestrator",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "caller",
+    "mode",
+    "budget",
+    "manuscript",
+    "part_a"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$"
+    },
+    "caller": {
+      "type": "object",
+      "required": [
+        "skill",
+        "version",
+        "stage"
+      ],
+      "properties": {
+        "skill": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "3B",
+            "4",
+            "4R",
+            "8"
+          ]
+        }
+      }
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "triage",
+        "standard",
+        "full",
+        "recheck"
+      ]
+    },
+    "budget": {
+      "type": "string",
+      "enum": [
+        "economy",
+        "normal"
+      ]
+    },
+    "manuscript": {
+      "type": "object",
+      "required": [
+        "file",
+        "sha256"
+      ],
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "supplementary": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "reuse": {
+      "type": "object",
+      "properties": {
+        "review_dir": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "intake_dir": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "manuscript_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_venue_at_triage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "field_pack": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "health-medicine",
+        "natural-sciences",
+        "engineering-computing",
+        "social-sciences-education",
+        "humanities-arts",
+        null
+      ]
+    },
+    "questions_already_answered": {
+      "type": "boolean"
+    },
+    "part_a": {
+      "type": "object",
+      "required": [
+        "TARGET_VENUE",
+        "FIELD",
+        "DOCUMENT_TYPE"
+      ],
+      "properties": {
+        "TARGET_VENUE": {
+          "type": "string"
+        },
+        "VENUE_RULES": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "FIELD": {
+          "type": "string"
+        },
+        "MANUSCRIPT_TYPE": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "DOCUMENT_TYPE": {
+          "type": "string"
+        },
+        "RESEARCH_PROBLEM": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "OBJECTIVES": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "AUTHOR_CONSTRAINTS": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "fixed_by": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "PENDING_BY_DESIGN": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "due": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "PLACEHOLDER_MARKERS": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "DEADLINE_CONTEXT": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ENGLISH_VARIANT": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "AI_USE": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "AI_USE_POLICY": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "FOCUS": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "PREVIOUS_REVIEW_DIR": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "AUTHOR_CLAIMS": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "PERMISSION": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "own work",
+            "co-authors agreed",
+            null
+          ]
+        },
+        "AI_POLICY_CHECKED": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "RETENTION": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "keep",
+            "delete ms copies after delivery",
+            null
+          ]
+        }
+      }
+    }
+  }
+}

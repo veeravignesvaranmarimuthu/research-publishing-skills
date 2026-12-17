@@ -1,0 +1,39 @@
+{
+  "_notice": "Draft for the authors: check every statement before use. Fill in, then run scripts/declarations_check.py. Remove the _help keys if you like; they are ignored.",
+  "title": "",
+  "authors": [
+    {
+      "name": "",
+      "orcid": "",
+      "affiliations": [""],
+      "corresponding": false,
+      "email": "",
+      "credit_roles": [],
+      "_help": "credit_roles: any of the 14 CRediT roles, spelled as in credit_roles below. Exactly one author is corresponding."
+    }
+  ],
+  "statements": {
+    "ethics": "",
+    "consent": "",
+    "funding": "",
+    "competing_interests": "",
+    "data_availability": "",
+    "code_availability": "",
+    "registration": "",
+    "acknowledgements": "",
+    "_help": "Write 'Not applicable: <reason>' rather than leaving a required statement empty. Ethics: approving body and reference number. Funding: funder and grant number, or 'This research received no specific funding.'"
+  },
+  "ai_use": {
+    "used": null,
+    "tools": [],
+    "purposes": [],
+    "sections": [],
+    "responsibility_statement": "",
+    "_help": "used: true or false. If true: tool names and versions, what they were used for, where, and a statement that the authors reviewed the output and take full responsibility for the content. AI tools are never listed as authors."
+  },
+  "credit_roles": [
+    "Conceptualization", "Data curation", "Formal analysis", "Funding acquisition", "Investigation",
+    "Methodology", "Project administration", "Resources", "Software", "Supervision", "Validation",
+    "Visualization", "Writing - original draft", "Writing - review & editing"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "handoff_out: peer-review-orchestrator -> publication-pathfinder (review/out/handoff_out.json)",
+  "type": "object",
+  "required": ["contract_version", "producer", "mode", "manuscript_sha256", "status", "readiness_suggested", "counts", "files"],
+  "properties": {
+    "contract_version": {"type": "string", "pattern": "^1\\.[0-9]+$"},
+    "producer": {"type": "object", "required": ["skill", "version"],
+      "properties": {"skill": {"type": "string"}, "version": {"type": "string"}}},
+    "mode": {"type": "string", "enum": ["triage", "standard", "full", "recheck"]},
+    "manuscript_sha256": {"type": "string"},
+    "status": {"type": "string", "enum": ["complete", "stopped_at_gate", "partial"]},
+    "gate": {"type": "object", "properties": {"result": {"type": "string", "enum": ["continue", "stop-recommended"]}, "reason": {"type": ["string", "null"]}}},
+    "decision": {"type": ["string", "null"], "enum": ["Accept", "Minor revision", "Major revision", "Reject and resubmit", "Reject", null]},
+    "readiness_suggested": {"type": ["string", "null"], "enum": ["Ready", "Ready after P1", "Not ready", null]},
+    "reporting_guideline": {"type": ["string", "null"]},
+    "counts": {"type": "object", "required": ["critical", "major", "moderate", "minor"],
+      "properties": {"critical": {"type": "integer"}, "major": {"type": "integer"}, "moderate": {"type": "integer"}, "minor": {"type": "integer"}, "refuted": {"type": "integer"}}},
+    "recheck": {"type": ["object", "null"]},
+    "files": {"type": "object", "properties": {
+      "triage_report": {"type": ["string", "null"]}, "review_report": {"type": ["string", "null"]},
+      "scores": {"type": ["string", "null"]}, "action_tracker": {"type": ["string", "null"]},
+      "cover_letter_points": {"type": ["string", "null"]}, "summary_for_authors": {"type": ["string", "null"]},
+      "recheck_report": {"type": ["string", "null"]}}},
+    "run_metrics": {"type": ["object", "null"]}
+  }
+}
